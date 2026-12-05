@@ -1,4 +1,4 @@
-/* Below 48em: two labelled groups of full-width, fixed-height stacked tiles.
+/* Below 48em: two labelled groups of full-width, stacked 4:3 tiles.
    48em and up: labels hidden and every tile flows into one 3-column grid. */
 .gallery {
   padding-block: var(--space-16);

@@ -1,39 +1,30 @@
-/* One gallery tile. Tiles with a photo are links to the full-size image;
-   tiles without one are muted placeholders showing just the badge.
-   Phones: full width at a fixed height. 48em+: square tiles.
-   The photo always covers the tile and is cropped by overflow: hidden. */
+/* One gallery tile: a 4:3 photo with its title badge, or a muted
+   placeholder showing just the badge when there's no photo yet.
+   Tiles aren't links; the photo is shown in full on the page.
+   4:3 matches most of the photos, so they show uncropped. Other shapes
+   cover the tile, cropped around --gallery-item-position (set per entry
+   in gallery.json, defaulting to the centre). */
 .gallery-item {
   position: relative;
   width: 100%;
-  height: var(--gallery-tile-height);
+  aspect-ratio: var(--gallery-tile-ratio);
   overflow: hidden;
   border: var(--border-blueprint);
   background-color: var(--color-surface-muted);
-  transition: var(--transition-colors);
 }
 
-.gallery-item:has(.gallery-item__link:hover) {
-  border-color: var(--color-accent);
-}
-
-.gallery-item__link {
-  display: block;
+.gallery-item__figure {
   width: 100%;
   height: 100%;
+  margin: 0;
 }
 
-/* Inset the outline so the tile's overflow: hidden doesn't clip it. */
-.gallery-item__link:focus-visible {
-  outline: var(--border-width-blueprint) solid var(--color-primary);
-  outline-offset: calc(var(--focus-offset) * -2);
-}
-
-/* Like background-size: cover — fills the tile, cropping whatever overflows. */
 .gallery-item__image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--gallery-item-position, center);
 }
 
 .gallery-item__badge {
@@ -52,12 +43,4 @@
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  pointer-events: none;
-}
-
-@media (min-width: 48em) {
-  .gallery-item {
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
 }
