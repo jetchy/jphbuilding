@@ -32,10 +32,10 @@ const groups = [
           <ul class="gallery__grid" role="list">
             {group.items.map((item) => (
               <GalleryItem
-                id={item.id}
                 title={item.title}
                 image={item.image}
                 alt={item.alt}
+                position={item.position}
               />
             ))}
           </ul>

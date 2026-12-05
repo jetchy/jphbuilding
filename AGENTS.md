@@ -45,7 +45,7 @@ Static website built with Astro. Follow Astro conventions for routing and compon
   | `ArrowLink`          | Uppercase text link with a trailing arrow; `variant="on-dark"` for dark/photo backgrounds |
   | `PageHero`           | Shorter hero for internal pages (`title`, optional `subtitle`, `intro`, `id`) |
   | `GalleryGrid`        | Gallery section: reads the `gallery` collection, groups External/Internal with live counts |
-  | `GalleryItem`        | One square gallery tile; links to the full-size photo, or a placeholder if there's no photo |
+  | `GalleryItem`        | One 4:3 gallery tile (`figure` with the title as `figcaption`), or a placeholder if there's no photo |
   | `Enquiry`            | `ContactForm` in a hero-style band for the bottom of internal pages |
 
 - Each card component renders a single card; the section component lays out the grid.
@@ -64,7 +64,8 @@ Static website built with Astro. Follow Astro conventions for routing and compon
 - **Gallery** content is a content collection (`src/content.config.ts`).
   - Entries live in `src/data/gallery.json`, and photos go in `src/images/gallery/`. Image paths in the JSON are relative to that file.
   - To add a tile, add an entry. A photo is optional; entries without one show as a placeholder. No component changes are needed.
-  - Keep `data-gallery-item` on the tile links; it's the hook for a future lightbox.
+  - Tiles are 4:3. For a photo of another shape, set the entry's optional `position` (a CSS `object-position` such as `"center 40%"`) to choose the crop.
+  - Tiles aren't links and there's no lightbox, by decision: the photos are small and there's one per project. Revisit only if higher-resolution or multi-photo projects arrive.
 - **Contact form** (`ContactForm` + `src/actions/index.ts`):
   - The form is sent by a client script that calls the `sendEnquiry` Astro Action. It's the only server-side code, and it runs as a Netlify Function; pages stay prerendered.
   - The form doesn't work without JavaScript, by decision; a `<noscript>` message tells people to phone or email instead.
