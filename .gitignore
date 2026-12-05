@@ -30,5 +30,5 @@ pnpm-debug.log*
 # Local Netlify folder
 .netlify
 
-# Scratch output (e.g. generated PR descriptions)
-tmp/
+# Generated PR description (from the /pull-request skill)
+/pr-description.md
