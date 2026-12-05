@@ -119,6 +119,15 @@ Put styles in a separate CSS file in the same directory as the page or component
   ```
 
   If you add a new top-level folder under `src/`, add a matching `$` alias to `tsconfig.json` and to this table.
+- **Write functions as arrow functions** assigned to `const`, including exported ones, not `function` declarations:
+
+  ```ts
+  export const initEnquiryForms = () => { … }; // ✅
+  export function initEnquiryForms() { … }     // ❌
+  ```
+
+  - Arrow functions aren't hoisted, so define a helper before the code that calls it.
+  - Use a `function` only where an arrow can't work, such as a generator or a callback that needs its own `this`.
 - Before finishing any task, run lint and format, and make sure `npm run build` passes.
 
 ## Design system

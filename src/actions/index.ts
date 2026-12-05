@@ -58,7 +58,7 @@ const escapeHtml = (value: string) =>
 const projectTypeLabel = (value: string) =>
   projectTypes.find((type) => type.value === value)?.label ?? value;
 
-function buildEmail(enquiry: Enquiry) {
+const buildEmail = (enquiry: Enquiry) => {
   const rows: [string, string][] = [
     ["Name", enquiry.name],
     ["Phone", enquiry.phone],
@@ -82,7 +82,7 @@ ${rows
 </table>`;
 
   return { textContent, htmlContent };
-}
+};
 
 export const server = {
   sendEnquiry: defineAction({
