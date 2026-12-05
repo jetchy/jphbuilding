@@ -62,6 +62,7 @@
     "category": "internal",
     "image": "../images/gallery/gallery-bathroom-04.jpg",
     "alt": "White tiled bathroom with a shower over the bath, glass screen and a vertical strip of mosaic tiles",
-    "order": 1
+    "order": 1,
+    "position": "center 60%"
   }
 ]
